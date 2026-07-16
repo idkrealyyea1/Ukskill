@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BBC English Academy — Student Dashboard" />
+  <title>Student Dashboard | BBC English Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="translations.js"></script>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-bbc">BBC</span>
+        <span class="logo-sub">English Academy</span>
+      </a>
+      <div class="nav-user">
+        <span id="user-name">Loading...</span>
+        <button class="btn-logout" id="btn-logout" data-i18n="nav-logout">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <a href="#overview" class="sidebar-link active" data-section="overview">
+          <span class="icon">📊</span>
+          <span data-i18n="dash-overview">Overview</span>
+        </a>
+        <a href="#courses" class="sidebar-link" data-section="courses">
+          <span class="icon">📚</span>
+          <span data-i18n="dash-courses">My Courses</span>
+        </a>
+        <a href="#profile" class="sidebar-link" data-section="profile">
+          <span class="icon">👤</span>
+          <span data-i18n="dash-profile">My Profile</span>
+        </a>
+        <a href="#announcements" class="sidebar-link" data-section="announcements">
+          <span class="icon">📢</span>
+          <span data-i18n="dash-announce">Announcements</span>
+        </a>
+        <div class="sidebar-toggles">
+          <button class="nav-icon-btn lang-btn active" data-lang="en" onclick="setLang('en')" title="English">EN</button>
+          <button class="nav-icon-btn lang-btn" data-lang="ar" onclick="setLang('ar')" title="العربية">AR</button>
+          <button class="nav-icon-btn theme-btn active" data-theme="dark" onclick="setTheme('dark')" title="Dark">🌙</button>
+          <button class="nav-icon-btn theme-btn" data-theme="light" onclick="setTheme('light')" title="Light">☀️</button>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section id="overview" class="section active">
+        <div class="section-header">
+          <h1 data-i18n="dash-welcome">Welcome back, <span id="dashboard-name">Student</span>!</h1>
+          <p>Here's your learning overview</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+              <span class="stat-num" id="stat-enrolled">0</span>
+              <span class="stat-label" data-i18n="dash-enrolled">Enrolled Courses</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <span class="stat-num" id="stat-completed">0</span>
+              <span class="stat-label" data-i18n="dash-completed">Completed</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-info">
+              <span class="stat-num" id="stat-progress">0%</span>
+              <span class="stat-label" data-i18n="dash-progress">Overall Progress</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <span class="stat-num" id="stat-days">0</span>
+              <span class="stat-label">Days Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-courses">
+          <h2 data-i18n="dash-continue">Continue Learning</h2>
+          <div class="course-list" id="recent-course-list">
+            <div class="loading" data-i18n="dash-loading">Loading your courses...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="courses" class="section">
+        <div class="section-header">
+          <h1 data-i18n="dash-courses">My Courses</h1>
+          <p>Access your enrolled courses and materials</p>
+        </div>
+        <div class="courses-grid" id="courses-grid">
+          <div class="loading" data-i18n="dash-loading">Loading courses...</div>
+        </div>
+      </section>
+
+      <section id="course-detail" class="section">
+        <button class="btn-back" id="btn-back-courses" data-i18n="Back to Courses">← Back to Courses</button>
+        <div class="course-detail-container">
+          <div class="course-detail-header">
+            <h1 id="detail-title">Course Title</h1>
+            <div class="course-meta">
+              <span class="badge" id="detail-level">Level</span>
+              <span class="badge" id="detail-duration">Duration</span>
+            </div>
+          </div>
+          <p class="course-description" id="detail-description"></p>
+          <div class="progress-section">
+            <div class="progress-header">
+              <span>Course Progress</span>
+              <span id="detail-progress">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="detail-progress-fill"></div>
+            </div>
+          </div>
+          <div class="progress-update">
+            <h2>Update Progress</h2>
+            <div class="progress-controls">
+              <button class="btn-action" onclick="updateProgress(25)">25%</button>
+              <button class="btn-action" onclick="updateProgress(50)">50%</button>
+              <button class="btn-action" onclick="updateProgress(75)">75%</button>
+              <button class="btn-action" onclick="updateProgress(100)">100% Complete</button>
+            </div>
+          </div>
+          <div class="materials-section">
+            <h2 data-i18n="dash-materials">Course Materials</h2>
+            <div class="materials-list" id="materials-list">
+              <div class="loading" data-i18n="dash-loading">Loading materials...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="section-header">
+          <h1 data-i18n="dash-profile">My Profile</h1>
+          <p>Update your information</p>
+        </div>
+        <div class="profile-container">
+          <div class="profile-avatar">
+            <div class="avatar" id="profile-avatar">S</div>
+          </div>
+          <form class="profile-form" id="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="contact-name">Full Name</label>
+                <input type="text" id="profile-name" required />
+              </div>
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="profile-username" disabled />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="contact-email">Email</label>
+                <input type="email" id="profile-email" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="contact-phone">Phone</label>
+                <input type="tel" id="profile-phone" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="dash-new-pass">New Password (leave blank to keep current)</label>
+              <input type="password" id="profile-password" placeholder="Enter new password" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="dash-confirm-pass">Confirm New Password</label>
+              <input type="password" id="profile-password-confirm" placeholder="Confirm new password" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="dash-save">Save Changes</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="announcements" class="section">
+        <div class="section-header">
+          <h1 data-i18n="dash-announce">Announcements</h1>
+          <p>Latest updates from BBC English Academy</p>
+        </div>
+        <div class="announcements-list" id="announcements-list">
+          <div class="announcement-card">
+            <span class="announcement-date">June 2025</span>
+            <h3>Welcome to BBC English Academy!</h3>
+            <p>We're excited to have you on board. Explore your courses and start your learning journey today.</p>
+          </div>
+          <div class="announcement-card">
+            <span class="announcement-date">June 2025</span>
+            <h3>New Courses Available</h3>
+            <p>We've added new specialist courses including Business English and IELTS Preparation. Check them out!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="course-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var API_URL = 'https://script.google.com/macros/s/AKfycbyIRerxXXMGK74uodfKR9aFVles0Ipse0WlBHZaowg31W2YbfEylXMpBCH_K0HpSNBi/exec';
+  </script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
